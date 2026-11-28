@@ -12,21 +12,19 @@ in
       isSystemUser = true;
       isNormalUser = false;
       createHome = false;
-      description = "Minecraft Bedrock server user";
+      description = "Minecraft server user";
       group = "minecraft";
       uid = 911;
     };
   };
 
   systemd.tmpfiles.rules = [
-    "d ${paths.config}/minecraft 0770 minecraft minecraft -"
+    "d ${paths.config}/minecraft-java 0770 minecraft minecraft -"
   ];
 
   networking.firewall = {
-    allowedTCPPorts = [ 19132 ];
-    allowedUDPPortRanges = [
-      { from = 19140; to = 19155; }
-    ];
+    allowedTCPPorts = [ 25565 ]; # Java Edition
+    allowedUDPPorts = [ 19132 ]; # Bedrock Edition (Geyser)
   };
 
   cia.stacks.minecraft = {
