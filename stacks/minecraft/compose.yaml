@@ -12,7 +12,7 @@ services:
       UID: ${MINECRAFT_UID}
       GID: ${MINECRAFT_GID}
       TZ: ${TZ}
-      MEMORY: 12G # JVM heap (-Xms/-Xmx)
+      MEMORY: 6G # JVM heap (-Xms/-Xmx)
       USE_AIKAR_FLAGS: true # GC tuning recommended for Paper
 
       PLUGINS: |
@@ -43,7 +43,8 @@ services:
 
     ports:
       - 25565:25565/tcp # Java Edition
-      - 19132:19132/udp # Bedrock Edition (Geyser)
+      - 19132:19132/tcp # Bedrock (Geyser): NetherNet signaling
+      - 19132:19132/udp # Bedrock (Geyser): gameplay
     volumes:
       - ${CONFIG_DIR}/minecraft-java:/data
     stdin_open: true

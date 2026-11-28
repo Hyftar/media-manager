@@ -23,8 +23,11 @@ in
   ];
 
   networking.firewall = {
-    allowedTCPPorts = [ 25565 ]; # Java Edition
-    allowedUDPPorts = [ 19132 ]; # Bedrock Edition (Geyser)
+    allowedTCPPorts = [
+      25565 # Java Edition
+      19132 # Bedrock (Geyser): NetherNet signaling
+    ];
+    allowedUDPPorts = [ 19132 ]; # Bedrock (Geyser): gameplay
   };
 
   cia.stacks.minecraft = {
