@@ -4,8 +4,8 @@ deploy:
 	nixos-rebuild switch \
 		--no-reexec \
 		--flake .#cia \
-		--build-host grosluxe.ca \
-		--target-host grosluxe.ca \
+		--build-host hyftar@grosluxe.ca \
+		--target-host hyftar@grosluxe.ca \
 		--sudo \
 		--ask-sudo-password
 
@@ -13,8 +13,8 @@ dry:
 	nixos-rebuild dry-activate \
 		--no-reexec \
 		--flake .#cia \
-		--build-host grosluxe.ca \
-		--target-host grosluxe.ca \
+		--build-host hyftar@grosluxe.ca \
+		--target-host hyftar@grosluxe.ca \
 		--sudo \
 		--ask-sudo-password
 
