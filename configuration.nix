@@ -33,6 +33,7 @@
     maxretry = 5;
     ignoreIP = [
       "192.168.0.0/16"
+      "205.237.68.43"
     ];
     bantime = "1h"; # Ban IPs for one hour on the first ban
     bantime-increment = {
