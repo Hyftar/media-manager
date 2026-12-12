@@ -27,7 +27,10 @@ in
       25565 # Java Edition
       19132 # Bedrock (Geyser): NetherNet signaling
     ];
-    allowedUDPPorts = [ 19132 ]; # Bedrock (Geyser): gameplay
+    allowedUDPPorts = [
+      19132 # Bedrock (Geyser): gameplay
+      24454 # Simple Voice Chat
+    ];
   };
 
   cia.stacks.minecraft = {

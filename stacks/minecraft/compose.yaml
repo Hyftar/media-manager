@@ -8,7 +8,7 @@ services:
     environment:
       EULA: "TRUE"
       TYPE: PAPER
-      VERSION: LATEST
+      VERSION: "26.4"
       UID: ${MINECRAFT_UID}
       GID: ${MINECRAFT_GID}
       TZ: ${TZ}
@@ -18,12 +18,13 @@ services:
       PLUGINS: |
         https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/spigot
         https://download.geysermc.org/v2/projects/floodgate/versions/latest/builds/latest/downloads/spigot
+        https://cdn.modrinth.com/data/9eGKb6K1/versions/3Br8wxJY/voicechat-bukkit-2.6.27.jar
 
       # --- Server properties ---------------------------------------------
       # An unset variable leaves its property alone, so edits made directly
       # in /data/server.properties are kept.
-      MOTD: Rum&Minecraft
-      SERVER_NAME: Rum&Minecraft
+      MOTD: Installez le mod "Simple Voice Chat" pour le proximity chat!
+      SERVER_NAME: Rum&Craft
       # MODE: survival # survival | creative | adventure | spectator
       FORCE_GAMEMODE: true
       DIFFICULTY: normal # peaceful | easy | normal | hard
@@ -45,6 +46,7 @@ services:
       - 25565:25565/tcp # Java Edition
       - 19132:19132/tcp # Bedrock (Geyser): NetherNet signaling
       - 19132:19132/udp # Bedrock (Geyser): gameplay
+      - 24454:24454/udp # Simple Voice Chat
     volumes:
       - ${CONFIG_DIR}/minecraft-java:/data
     stdin_open: true
