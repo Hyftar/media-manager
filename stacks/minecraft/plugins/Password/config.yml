@@ -1,0 +1,18 @@
+# Copied to /data/plugins/Password/config.yml on every start, overwriting it:
+# edit this file, not the server's copy. The password comes from
+# secrets/minecraft.yaml (sops) through modules/minecraft.nix.
+password: "${CFG_SERVER_PASSWORD}"
+
+# Operators don't have to enter the password.
+operator_bypass: true
+
+# Players who entered the password once are added to the whitelist and then
+# skip it. The whitelist itself stays off, so new players can still join and
+# be asked for the password.
+auto_whitelist: true
+whitelist_bypass: true
+
+# Whitelisted players inactive for this many days have to re-enter it.
+whitelist_bypass_expiration:
+  enabled: false
+  days: 14

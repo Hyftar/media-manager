@@ -1,6 +1,7 @@
 { config, ... }:
 let
   paths = config.cia.paths;
+  secret = name: config.sops.placeholder."minecraft/${name}";
 in
 {
   users.groups = {
@@ -20,6 +21,7 @@ in
 
   systemd.tmpfiles.rules = [
     "d ${paths.config}/minecraft-java 0770 minecraft minecraft -"
+    "d ${paths.config}/minecraft-backups 0770 minecraft minecraft -"
   ];
 
   networking.firewall = {
@@ -33,6 +35,17 @@ in
     ];
   };
 
+  sops.secrets = {
+    "minecraft/server_password".sopsFile = ../secrets/minecraft.yaml;
+    "minecraft/rcon_password".sopsFile = ../secrets/minecraft.yaml;
+  };
+
+  # CFG_* variables fill the ${CFG_*} placeholders in stacks/minecraft/plugins.
+  sops.templates."minecraft.env".content = ''
+    CFG_SERVER_PASSWORD=${secret "server_password"}
+    RCON_PASSWORD=${secret "rcon_password"}
+  '';
+
   cia.stacks.minecraft = {
     source = ../stacks/minecraft;
     env = {
@@ -41,5 +54,7 @@ in
       MINECRAFT_UID = config.users.users.minecraft.uid;
       MINECRAFT_GID = config.users.groups.minecraft.gid;
     };
+    secrets."secrets.env" = config.sops.templates."minecraft.env".path;
+    secretsOwner = "arcane";
   };
 }

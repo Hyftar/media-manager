@@ -19,6 +19,10 @@ services:
         https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/spigot
         https://download.geysermc.org/v2/projects/floodgate/versions/latest/builds/latest/downloads/spigot
         https://cdn.modrinth.com/data/9eGKb6K1/versions/3Br8wxJY/voicechat-bukkit-2.6.27.jar
+        https://hangarcdn.papermc.io/plugins/CyntrixAlgorithm/DeathChest/versions/3.0.1/PAPER/deathchest.jar
+        https://cdn.modrinth.com/data/1WrcGn3j/versions/OD6MrvlY/Password-1.5.jar
+
+      SYNC_SKIP_NEWER_IN_DESTINATION: false
 
       # --- Server properties ---------------------------------------------
       # An unset variable leaves its property alone, so edits made directly
@@ -39,8 +43,10 @@ services:
       # LEVEL: world                         # world folder in /data
 
       # --- Remote console --------------------------------------------------
-      # Used by `docker exec minecraft_java rcon-cli`; random password when unset.
-      # ENABLE_RCON: true
+      # Used by `docker exec minecraft_java rcon-cli` and the backup service;
+      # RCON_PASSWORD comes from secrets.env.
+
+    env_file: secrets.env
 
     ports:
       - 25565:25565/tcp # Java Edition
@@ -49,6 +55,27 @@ services:
       - 24454:24454/udp # Simple Voice Chat
     volumes:
       - ${CONFIG_DIR}/minecraft-java:/data
+      - ./plugins:/plugins:ro
     stdin_open: true
     tty: true
     stop_grace_period: 1m
+
+  backup:
+    image: itzg/mc-backup:2026.12.2
+    container_name: minecraft_backup
+    restart: unless-stopped
+    depends_on:
+      java:
+        condition: service_healthy
+    environment:
+      TZ: ${TZ}
+      CRON_SCHEDULE: "30 4 * * *"
+      CRON_BACKUP_UID: ${MINECRAFT_UID}
+      RCON_HOST: java
+      PRUNE_BACKUPS_DAYS: 14
+      TAR_COMPRESS_METHOD: zstd
+    env_file: secrets.env
+    volumes:
+      - ${CONFIG_DIR}/minecraft-java:/data:ro
+      - ${CONFIG_DIR}/minecraft-backups:/backups
+      - /etc/localtime:/etc/localtime:ro
