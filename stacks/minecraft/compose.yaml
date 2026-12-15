@@ -2,7 +2,7 @@ name: minecraft-service
 
 services:
   java:
-    image: itzg/minecraft-server:2026.11.1-java25
+    image: itzg/minecraft-server:java25
     container_name: minecraft_java
     restart: unless-stopped
     environment:
@@ -61,7 +61,7 @@ services:
     stop_grace_period: 1m
 
   backup:
-    image: itzg/mc-backup:2026.12.2
+    image: itzg/mc-backup:stable
     container_name: minecraft_backup
     restart: unless-stopped
     depends_on:

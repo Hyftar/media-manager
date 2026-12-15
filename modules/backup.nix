@@ -41,6 +41,7 @@ in
     serviceConfig = {
       Type = "oneshot";
       User = borgUser;
+      SupplementaryGroups = [ "minecraft" ];
       ExecStart = "${backupScript}/bin/borg-backup apps";
     };
   };

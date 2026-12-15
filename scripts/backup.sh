@@ -127,7 +127,8 @@ case "$BACKUP" in
       "${CONFIG_DIR}/radarr/Backups" \
       "${CONFIG_DIR}/prowlarr/Backups" \
       "${CONFIG_DIR}/emby/backups" \
-      "${CONFIG_DIR}/jellyseerr/backups"
+      "${CONFIG_DIR}/jellyseerr/backups" \
+      "${CONFIG_DIR}/minecraft-backups"
     log "===== Apps backup completed successfully ====="
     ;;
 
