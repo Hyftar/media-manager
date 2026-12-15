@@ -27,7 +27,7 @@ services:
       # --- Server properties ---------------------------------------------
       # An unset variable leaves its property alone, so edits made directly
       # in /data/server.properties are kept.
-      MOTD: Installez le mod "Simple Voice Chat" pour le proximity chat!
+      MOTD: Certifié sans pirates!
       SERVER_NAME: Rum&Craft
       # MODE: survival # survival | creative | adventure | spectator
       FORCE_GAMEMODE: true
