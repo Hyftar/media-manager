@@ -23,6 +23,7 @@ in
     # Database and model cache on the main drive
     "d ${paths.config}/immich 0770 immich immich -"
     "d ${paths.config}/immich/model-cache 0770 immich immich -"
+    "d ${paths.config}/immich/cache 0770 immich immich -"
 
     # Photos on the photos drive
     "d ${paths.photos}/immich 0770 immich immich -"
@@ -38,6 +39,7 @@ in
       PICTURES_LOCATION = "${paths.photos}/pictures";
       DB_DATA_LOCATION = "${paths.config}/immich/postgres";
       MODEL_CACHE_LOCATION = "${paths.config}/immich/model-cache";
+      CACHE_LOCATION = "${paths.config}/immich/cache";
       TZ = config.time.timeZone;
       IMMICH_GID = config.users.groups.immich.gid;
 

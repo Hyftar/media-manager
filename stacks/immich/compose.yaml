@@ -13,12 +13,11 @@ services:
     container_name: immich_server
     group_add:
       - ${IMMICH_GID}
-    image: ghcr.io/immich-app/immich-server:v3
+    image: ghcr.io/immich-app/immich-server:v4
     volumes:
       - ${UPLOAD_LOCATION}:/usr/src/app/upload
-      # Keeps its old path in the container: Immich stores it in the database
-      # (external library).
       - ${PICTURES_LOCATION}:/mnt/storage/pictures
+      - ${CACHE_LOCATION}:/cache
       - /etc/localtime:/etc/localtime:ro
     env_file:
       - ./.env
@@ -42,13 +41,11 @@ services:
     container_name: immich_machine_learning
     group_add:
       - ${IMMICH_GID}
-    image: ghcr.io/immich-app/immich-machine-learning:v3-openvino
+    image: ghcr.io/immich-app/immich-machine-learning:v4-openvino
     volumes:
       - ${MODEL_CACHE_LOCATION}:/cache
     env_file:
       - ./.env
-    environment:
-      MACHINE_LEARNING_MODEL_REVISION: v2
     restart: unless-stopped
     devices:
       - /dev/dri:/dev/dri
@@ -75,7 +72,7 @@ services:
     container_name: immich_postgres
     group_add:
       - ${IMMICH_GID}
-    image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0
+    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0
     labels:
       - com.getarcaneapp.arcane.updater=false
     environment:
