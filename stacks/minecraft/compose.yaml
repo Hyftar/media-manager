@@ -8,16 +8,21 @@ services:
     environment:
       EULA: "TRUE"
       TYPE: PAPER
-      VERSION: "26.4"
+      VERSION: "26.4.1"
       UID: ${MINECRAFT_UID}
       GID: ${MINECRAFT_GID}
       TZ: ${TZ}
       MEMORY: 6G # JVM heap (-Xms/-Xmx)
       USE_AIKAR_FLAGS: true # GC tuning recommended for Paper
 
+      # Geyser is temporarily installed by hand: no published build supports
+      # Java 26.4.1 yet, so /data/plugins/Geyser-Spigot.jar is built from the
+      # GeyserMC/Geyser `feature/26.4` branch. Once a 26.4 build is released,
+      # put this line back at the top of PLUGINS:
+      #   https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/spigot
       PLUGINS: |
-        https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/spigot
         https://download.geysermc.org/v2/projects/floodgate/versions/latest/builds/latest/downloads/spigot
+        https://download.geysermc.org/v2/projects/hurricane/versions/latest/builds/latest/downloads/spigot
         https://cdn.modrinth.com/data/9eGKb6K1/versions/3Br8wxJY/voicechat-bukkit-2.6.27.jar
         https://hangarcdn.papermc.io/plugins/CyntrixAlgorithm/DeathChest/versions/3.0.1/PAPER/deathchest.jar
         https://cdn.modrinth.com/data/1WrcGn3j/versions/OD6MrvlY/Password-1.5.jar
