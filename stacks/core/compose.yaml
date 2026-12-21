@@ -14,6 +14,12 @@ networks:
   cia-overlay:
     external: true
     name: cia-overlay
+  # Apps that need Caddy's exact IP (ownCloud's trusted_proxies) join this one.
+  proxy:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: ${PROXY_SUBNET}
 
 services:
   caddy:
@@ -33,8 +39,10 @@ services:
       - ${CONFIG_DIR}/caddy/data:/data
       - ${CONFIG_DIR}/caddy/config:/config
     networks:
-      - cia-network
-      - cia-overlay
+      cia-network:
+      cia-overlay:
+      proxy:
+        ipv4_address: ${PROXY_IP}
     healthcheck:
       <<: *healthcheck
       test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:2019/config/"]

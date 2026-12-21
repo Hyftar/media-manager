@@ -50,6 +50,11 @@ recettes.grosluxe.ca {
   reverse_proxy mealie:9000
 }
 
+cloud.grosluxe.ca {
+  import secure_headers
+  reverse_proxy owncloud:8080
+}
+
 subcipher.grosluxe.ca {
   import secure_headers
  	reverse_proxy subcipher_app:4000

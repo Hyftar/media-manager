@@ -9,6 +9,7 @@
     ./modules/minecraft.nix
     ./modules/backup.nix
     ./modules/subcipher.nix
+    ./modules/owncloud.nix
   ];
 
   system.stateVersion = "26.05";
@@ -153,6 +154,8 @@
       ARCANE_GID = config.users.groups.arcane.gid;
       STACKS_DIR = config.cia.stacksDirectory;
       CONFIG_DIR = config.cia.paths.config;
+      PROXY_SUBNET = config.cia.proxySubnet;
+      PROXY_IP = config.cia.proxyIp;
     };
     secrets."secrets.env" = config.sops.templates."arcane.env".path;
     secretsOwner = "arcane";

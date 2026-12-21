@@ -12,6 +12,7 @@ The following services are included:
 - Radarr, for managing movies
 - Immich, for managing photos and videos
 - Jellyserr, for managing movies and series requests
+- ownCloud, for file sharing
 
 All of which run in Docker containers, as Docker Compose stacks managed by [Arcane](https://getarcane.app).
 
@@ -22,6 +23,7 @@ All of which run in Docker containers, as Docker Compose stacks managed by [Arca
 | `core`   | `stacks/core/compose.yaml`  | `configuration.nix`   | Caddy (`stacks/core/caddy/`), Arcane |
 | `media`  | `stacks/media/compose.yaml` | `modules/media.nix`   | Emby, Sonarr, Radarr, Prowlarr, qBittorrent, Seerr |
 | `immich` | `stacks/immich/compose.yaml`| `modules/immich.nix`  | Immich server, machine learning (OpenVINO), Valkey, Postgres |
+| `owncloud` | `stacks/owncloud/compose.yaml` | `modules/owncloud.nix` | ownCloud Server, MariaDB, Redis |
 
 - The compose files are plain YAML. Values that NixOS owns (uids, gids, paths, timezone) are `${VARIABLES}`, written
   to each stack's `.env` from the `cia.stacks.<name>.env` option (`modules/stacks.nix`). Secrets (Arcane's encryption
@@ -54,6 +56,7 @@ Paths are defined once in `modules/paths.nix` (`cia.paths`) and passed to the st
 - `/` and `/boot` : main drive (see `hardware-configuration.nix`)
   - `/data/config/<app>` : app configuration and databases, including Immich's Postgres and model cache
   - `/data/torrents`, `/data/movies_intake` : downloads and the Sonarr/Radarr intake folder
+  - `/data/owncloud` : ownCloud user files (its database is in `/data/config/owncloud`)
 - `/mnt/photos` -- 4 TB : Immich uploads, pictures and videos (formerly `/mnt/storage`)
 - `/mnt/media` -- 12 TB : movies, series, animes and books
 - `/mnt/bark_backup` -- 4 TB : backup storage for http://bark-barre.ca

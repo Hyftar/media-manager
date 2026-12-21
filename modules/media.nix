@@ -99,8 +99,9 @@ in
     "d ${paths.torrents} 0770 qbittorrent media -"
     "Z ${paths.torrents} 0770 qbittorrent media -"
 
-    "d ${paths.intake} 0666 qbittorrent media -"
-    "Z ${paths.intake} 0666 qbittorrent media -"
+    "d ${paths.intake} 2770 qbittorrent media -"
+    "z ${paths.intake} 2770 qbittorrent media -"
+    "A ${paths.intake} - - - - group:media:rwx,default:group:media:rwx,default:mask::rwx"
 
     "d ${paths.config}/jellyseerr 0770 1000 media -"
     "Z ${paths.config}/jellyseerr 0770 1000 media -"

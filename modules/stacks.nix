@@ -65,6 +65,20 @@ in
     description = "Where stacks are deployed; Arcane's projects directory.";
   };
 
+  options.cia.proxySubnet = mkOption {
+    type = types.str;
+    default = "172.31.250.0/29";
+    readOnly = true;
+    description = "Subnet of the core stack's proxy network.";
+  };
+
+  options.cia.proxyIp = mkOption {
+    type = types.str;
+    default = "172.31.250.2";
+    readOnly = true;
+    description = "Caddy's address on the proxy network.";
+  };
+
   options.cia.stacks = mkOption {
     default = { };
     description = "Docker Compose stacks deployed to ${root} and managed by Arcane.";

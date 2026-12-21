@@ -13,6 +13,7 @@ in
     config = path "/data/config" "App configuration and databases, one folder per app.";
     torrents = path "/data/torrents" "qBittorrent downloads.";
     intake = path "/data/movies_intake" "Drop folder imported by Sonarr and Radarr.";
+    cloud = path "/data/owncloud" "ownCloud user files.";
 
     # Data drives (see modules/hardware.nix)
     photos = path "/mnt/photos" "Photos drive: Immich uploads, pictures, videos.";
