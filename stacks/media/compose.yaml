@@ -24,6 +24,7 @@ services:
       - ${MEDIA_DIR}/movies:/media/movies
       - ${MEDIA_DIR}/series:/media/series
       - ${MEDIA_DIR}/animes:/media/animes
+      - ${MEDIA_DIR}/games:/media/games:ro
       - /etc/localtime:/etc/localtime:ro
     ports:
       - 8096:8096
@@ -143,6 +144,31 @@ services:
     healthcheck:
       <<: *healthcheck
       test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:9696/ping"]
+
+  romarr:
+    image: ghcr.io/blizzhacker/romarr:latest
+    container_name: romarr
+    restart: unless-stopped
+    environment:
+      - PUID=${ROMARR_UID}
+      - PGID=${MEDIA_GID}
+      - UMASK=002
+      - TZ=${TZ}
+      - LIBRARY_KIND=folder
+      - LIBRARY_PATH=/roms
+      - PROWLARR_URL=http://prowlarr:9696
+      - QBITTORRENT_URL=http://qbittorrent:8080
+    volumes:
+      - ${CONFIG_DIR}/romarr:/config
+      - ${MEDIA_DIR}/games:/roms
+      - ${TORRENTS_DIR}:/media/torrents
+    ports:
+      - 6868:6868
+    networks:
+      - cia-network
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:6868/api/health', timeout=4)"]
 
 networks:
   cia-network:

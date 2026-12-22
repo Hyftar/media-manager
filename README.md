@@ -10,6 +10,7 @@ The following services are included:
 - qBittorrent, for torrent downloading
 - Sonarr, for managing TV shows
 - Radarr, for managing movies
+- ROMarr, for managing game ROMs (played in Emby through Moonbase)
 - Immich, for managing photos and videos
 - Jellyserr, for managing movies and series requests
 - ownCloud, for file sharing
