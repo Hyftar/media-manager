@@ -5,7 +5,7 @@ This is the configuration for my personal media server.
 ## Services
 
 The following services are included:
-- Emby, for media streaming
+- Emby, for media streaming, with the Moonbase plugin for Moonfin clients (`modules/moonbase.nix`)
 - Caddy, for reverse proxying and managing TLS certificates
 - qBittorrent, for torrent downloading
 - Sonarr, for managing TV shows

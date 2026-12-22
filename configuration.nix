@@ -10,6 +10,7 @@
     ./modules/backup.nix
     ./modules/subcipher.nix
     ./modules/owncloud.nix
+    ./modules/moonbase.nix
   ];
 
   system.stateVersion = "26.05";
