@@ -45,11 +45,6 @@ radarr.grosluxe.ca {
   reverse_proxy radarr:7878
 }
 
-romarr.grosluxe.ca {
-  import secure_headers
-  reverse_proxy romarr:6868
-}
-
 recettes.grosluxe.ca {
   import secure_headers
   reverse_proxy mealie:9000

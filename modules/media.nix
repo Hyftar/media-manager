@@ -71,15 +71,6 @@ in
       group = "media";
       uid = 910;
     };
-
-    romarr = {
-      isSystemUser = true;
-      isNormalUser = false;
-      createHome = false;
-      description = "ROMarr user";
-      group = "media";
-      uid = 912;
-    };
   };
 
   systemd.tmpfiles.rules = [
@@ -87,7 +78,6 @@ in
     "d ${paths.media}/movies 0770 hyftar media -"
     "d ${paths.media}/animes 0770 hyftar media -"
     "d ${paths.media}/books 0770 hyftar media -"
-    "d ${paths.media}/games 0770 hyftar media -" # ROMs, one folder per console
     "Z ${paths.media}/ 0770 hyftar media -"
 
     "d ${paths.config}/emby 0770 emby media -"
@@ -115,9 +105,6 @@ in
 
     "d ${paths.config}/jellyseerr 0770 1000 media -"
     "Z ${paths.config}/jellyseerr 0770 1000 media -"
-
-    "d ${paths.config}/romarr 0770 romarr media -"
-    "Z ${paths.config}/romarr 0770 romarr media -"
   ];
 
   cia.stacks.media = {
@@ -137,7 +124,6 @@ in
       PROWLARR_UID = config.users.users.prowlarr.uid;
       QBITTORRENT_UID = config.users.users.qbittorrent.uid;
       SEERR_UID = config.users.users.jellyseerr.uid;
-      ROMARR_UID = config.users.users.romarr.uid;
     };
   };
 }
