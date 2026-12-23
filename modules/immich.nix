@@ -1,6 +1,7 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 let
   paths = config.cia.paths;
+  plugins = pkgs.callPackage ../stacks/immich/plugins { };
 in
 {
   users.groups = {
@@ -40,6 +41,7 @@ in
       DB_DATA_LOCATION = "${paths.config}/immich/postgres";
       MODEL_CACHE_LOCATION = "${paths.config}/immich/model-cache";
       CACHE_LOCATION = "${paths.config}/immich/cache";
+      PLUGINS_LOCATION = "${plugins}";
       TZ = config.time.timeZone;
       IMMICH_GID = config.users.groups.immich.gid;
 

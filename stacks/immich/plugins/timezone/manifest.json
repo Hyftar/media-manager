@@ -1,0 +1,54 @@
+{
+  "name": "timezone",
+  "version": "1.0.0",
+  "title": "Time zone",
+  "description": "Change the time zone of assets",
+  "author": "Hyftar",
+  "wasmPath": "plugin.wasm",
+  "templates": [
+    {
+      "name": "snapchat",
+      "title": "Fix Snapchat time zone",
+      "description": "Convert the date of images saved from Snapchat from UTC to Toronto time",
+      "trigger": "AssetMetadataExtraction",
+      "steps": [
+        {
+          "method": "immich-plugin-core#assetFileFilter",
+          "config": { "pattern": "Snapchat", "matchType": "startsWith", "caseSensitive": false }
+        },
+        {
+          "method": "timezone#assetSetTimeZone",
+          "config": { "timeZone": "America/Toronto", "mode": "convert" }
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "assetSetTimeZone",
+      "title": "Set time zone",
+      "description": "Change the time zone of an asset, either converting its date or keeping its clock time",
+      "types": ["AssetV1"],
+      "schema": {
+        "type": "object",
+        "properties": {
+          "timeZone": {
+            "type": "string",
+            "title": "Time zone",
+            "description": "IANA name, e.g. America/Toronto, or a fixed offset, e.g. UTC-5",
+            "uiHint": { "order": 1 }
+          },
+          "mode": {
+            "type": "string",
+            "title": "Mode",
+            "description": "convert (default): same instant, the clock time changes (04:09 UTC becomes 23:09 in Toronto). relabel: same clock time, only the time zone changes (04:09 UTC becomes 04:09 in Toronto).",
+            "enum": ["convert", "relabel"],
+            "default": "convert",
+            "uiHint": { "order": 2 }
+          }
+        },
+        "required": ["timeZone"]
+      }
+    }
+  ]
+}

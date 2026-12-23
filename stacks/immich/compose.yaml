@@ -18,9 +18,13 @@ services:
       - ${UPLOAD_LOCATION}:/usr/src/app/upload
       - ${PICTURES_LOCATION}:/mnt/storage/pictures
       - ${CACHE_LOCATION}:/cache
+      - ${PLUGINS_LOCATION}:/plugins:ro
       - /etc/localtime:/etc/localtime:ro
     env_file:
       - ./.env
+    environment:
+      IMMICH_ALLOW_EXTERNAL_PLUGINS: "true"
+      IMMICH_PLUGINS_INSTALL_FOLDER: /plugins
     ports:
       - 2283:2283
     depends_on:
