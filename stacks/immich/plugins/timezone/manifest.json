@@ -1,24 +1,37 @@
 {
   "name": "timezone",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": "Time zone",
   "description": "Change the time zone of assets",
   "author": "Hyftar",
   "wasmPath": "plugin.wasm",
   "templates": [
     {
-      "name": "snapchat",
-      "title": "Fix Snapchat time zone",
-      "description": "Convert the date of images saved from Snapchat from UTC to Toronto time",
+      "name": "Fix Snapchat Timezone",
+      "description": "When Snapchats are saved, they're saved in the UTC timezone, convert it back to Toronto Timezone",
+      "enabled": true,
       "trigger": "AssetMetadataExtraction",
       "steps": [
         {
           "method": "immich-plugin-core#assetFileFilter",
-          "config": { "pattern": "Snapchat", "matchType": "startsWith", "caseSensitive": false }
+          "config": {
+            "pattern": "Snapchat",
+            "matchType": "startsWith"
+          },
+          "enabled": true
+        },
+        {
+          "method": "immich-plugin-core#assetMissingTimeZoneFilter",
+          "config": {},
+          "enabled": true
         },
         {
           "method": "timezone#assetSetTimeZone",
-          "config": { "timeZone": "America/Toronto", "mode": "convert" }
+          "config": {
+            "mode": "convert",
+            "timeZone": "America/Toronto"
+          },
+          "enabled": true
         }
       ]
     }
