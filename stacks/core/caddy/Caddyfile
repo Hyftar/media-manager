@@ -59,3 +59,8 @@ subcipher.grosluxe.ca {
   import secure_headers
  	reverse_proxy subcipher_app:4000
 }
+
+bingo.grosluxe.ca {
+  import secure_headers
+  reverse_proxy yabet_app:4000
+}

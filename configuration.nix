@@ -9,6 +9,7 @@
     ./modules/minecraft.nix
     ./modules/backup.nix
     ./modules/subcipher.nix
+    ./modules/bingo.nix
     ./modules/owncloud.nix
     ./modules/moonbase.nix
   ];
